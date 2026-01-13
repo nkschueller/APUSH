@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Detective: Causes of the Great Depression</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🕵️";
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            right: -20px;
+            top: -30px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            background: #dc3545;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-info {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #8B4513;
+        }
+
+        .score-box {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #8B4513;
+        }
+
+        .progress-info {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .evidence-box {
+            background: #fffef7;
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .evidence-box::before {
+            content: "📜";
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        .evidence-type {
+            display: inline-block;
+            background: #8B4513;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .evidence-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .evidence-source {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .cause-btn {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Georgia', serif;
+            position: relative;
+        }
+
+        .cause-btn:hover:not(.disabled) {
+            border-color: #8B4513;
+            background: #f8f9fa;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cause-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .cause-btn.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .cause-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .cause-btn::before {
+            content: attr(data-number);
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: #8B4513;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .feedback {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+            line-height: 1.7;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .next-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            display: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .next-btn:hover {
+            background: #654321;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .final-results {
+            text-align: center;
+            padding: 60px 40px;
+            display: none;
+        }
+
+        .final-results.show {
+            display: block;
+        }
+
+        .detective-badge {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .final-score {
+            font-size: 64px;
+            color: #8B4513;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .percentage {
+            font-size: 36px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 20px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .restart-btn:hover {
+            background: #654321;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .causes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .game-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Economic Detective</h1>
+            <div class="subtitle">Advanced Investigation: Causes of the Great Depression</div>
+            <div class="difficulty-badge">⚠️ Advanced Level</div>
+        </div>
+
+        <div class="game-info">
+            <div class="score-box">
+                <div class="score-label">Score</div>
+                <div class="score-value"><span id="score">0</span> / <span id="total">0</span></div>
+            </div>
+            <div class="progress-info">
+                Case <span id="current">1</span> of <span id="total-cases">16</span>
+            </div>
+            <div class="score-box">
+                <div class="score-label">Accuracy</div>
+                <div class="score-value"><span id="accuracy">0</span>%</div>
+            </div>
+        </div>
+
+        <div class="content" id="game-content">
+            <div class="evidence-box">
+                <span class="evidence-type" id="evidence-type">Historical Evidence</span>
+                <div class="evidence-text" id="evidence-text"></div>
+                <div class="evidence-source" id="evidence-source"></div>
+            </div>
+
+            <div class="question">Which cause MOST DIRECTLY explains this evidence?</div>
+
+            <div class="causes-grid" id="causes"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next-btn" id="next-btn">Next Case →</button>
+        </div>
+
+        <div class="final-results" id="final-results">
+            <div class="detective-badge">🏆</div>
+            <h2>Investigation Complete!</h2>
+            <div class="final-score" id="final-score"></div>
+            <div class="percentage" id="final-percentage"></div>
+            <div class="result-message" id="result-message"></div>
+            <button class="restart-btn" id="restart-btn">Investigate Again</button>
+        </div>
+    </div>
+
+    <script>
+        const causes = [
+            "Income Inequality",
+            "Stock Market Speculation",
+            "Excessive Use of Credit",
+            "Overproduction of Consumer Goods",
+            "Weak Farm Economy",
+            "High Tariffs",
+            "Global Economic Problems"
+        ];
+
+        const evidence = [
+            {
+                type: "Economic Analysis",
+                text: "Despite productivity increases of 43% in manufacturing between 1923-1929, real wages for industrial workers rose only 8%. Corporate profits increased 62% during the same period, with most gains accruing to shareholders and executives rather than workers.",
+                source: "National Bureau of Economic Research, 1930",
+                correct: 0,
+                explanation: "This represents Income Inequality. The disconnect between productivity gains and wage growth meant workers couldn't afford the goods they produced. While this also relates to overproduction, the PRIMARY cause here is the maldistribution of economic gains."
+            },
+            {
+                type: "Banking Report",
+                text: "Call loans to stock brokers reached $8.5 billion by October 1929, representing nearly 50% of the total value of listed stocks. Investment trusts leveraged at 10:1 ratios purchased shares in other investment trusts, creating pyramids of speculative holdings.",
+                source: "Federal Reserve Bank of New York, 1929",
+                correct: 1,
+                explanation: "This is Stock Market Speculation. The 'pyramiding' of investment trusts and extreme margin lending created artificial asset inflation. When confidence broke, the entire structure collapsed because it was built on speculation rather than real value."
+            },
+            {
+                type: "Consumer Behavior Study",
+                text: "By 1929, 60% of automobiles and 80% of furniture were purchased through installment plans. The typical middle-class family devoted 15-20% of monthly income to installment debt service. Default rates on consumer loans tripled between 1928 and early 1929.",
+                source: "National Credit Association Survey, 1929",
+                correct: 2,
+                explanation: "This is Excessive Use of Credit. Rising default rates before the crash show the system was already breaking. When income dropped even slightly, cascading defaults destroyed the credit system and consumer demand simultaneously."
+            },
+            {
+                type: "Industrial Production Data",
+                text: "Housing construction peaked at 937,000 units in 1925 but fell to 509,000 by 1929, a 46% decline while the population grew 7%. Similar patterns emerged in automobile production, which fell 30% from its 1926 peak despite falling prices and aggressive dealer financing.",
+                source: "Department of Commerce, 1929",
+                correct: 3,
+                explanation: "This is Overproduction of Consumer Goods. The key evidence is falling production DESPITE falling prices and aggressive financing. This indicates fundamental market saturation. Once households owned cars and homes, replacement demand couldn't sustain production levels."
+            },
+            {
+                type: "Agricultural Economics Report",
+                text: "Total farm mortgage debt increased from $3.2 billion in 1910 to $9.4 billion in 1925, while gross farm income fell from $17.7 billion to $12.6 billion. By 1929, one in four farms was mortgaged at rates exceeding 50% of total farm value.",
+                source: "Department of Agriculture, 1929",
+                correct: 4,
+                explanation: "This is the Weak Farm Economy. Farmers borrowed during WWI prosperity but chronic overproduction and falling crop prices meant they couldn't service debt. This decade-long sectoral crisis weakened rural banks and reduced rural purchasing power."
+            },
+            {
+                type: "International Trade Analysis",
+                text: "After passage of Hawley-Smoot in 1930, 25 nations imposed retaliatory tariffs within 18 months. American agricultural exports fell from $1.8 billion to $590 million. Despite domestic overproduction, farmers couldn't access foreign markets that desperately needed food.",
+                source: "League of Nations, 1933",
+                correct: 5,
+                explanation: "This is High Tariffs. Hawley-Smoot triggered a trade war that destroyed international trade. The 'paradox of plenty' where farmers had surpluses but couldn't export reveals how tariffs, not just overproduction, created the crisis."
+            },
+            {
+                type: "International Financial Report",
+                text: "When U.S. capital outflows dropped from $1.1 billion in 1929 to $100 million in 1932, European central banks exhausted gold reserves. The Credit-Anstalt collapse in Vienna in May 1931 triggered runs on banks across Germany, Hungary, and Poland.",
+                source: "Bank for International Settlements, 1931",
+                correct: 6,
+                explanation: "This represents Global Economic Problems. When American capital stopped flowing, European economies collapsed. The Credit-Anstalt failure shows international contagion. WWI had created unsustainable financial relationships that American prosperity temporarily masked."
+            },
+            {
+                type: "Wealth Distribution Study",
+                text: "The top 5% of earners received 33.5% of all personal income in 1929. The bottom 40% received just 12.5%. Savings rates among the wealthy reached 25-30%, while the bottom 60% saved less than 2%. Total consumer debt reached $7.6 billion while national savings exceeded $15 billion.",
+                source: "Brookings Institution, 1929",
+                correct: 0,
+                explanation: "This is Income Inequality. High savings among the wealthy and high debt among workers meant purchasing power was insufficient. A more equal distribution would have sustained demand without excessive credit or created less overproduction."
+            },
+            {
+                type: "Stock Market Mechanics",
+                text: "Brokerage firms required only 10% margin on stock purchases by 1929. When RCA stock fell from $114 to $26 in November 1929, margin calls forced immediate liquidation, accelerating the decline. The velocity of the crash made recovery impossible as automatic margin selling overwhelmed any buying.",
+                source: "SEC Historical Analysis, 1934",
+                correct: 1,
+                explanation: "This is Stock Market Speculation. Low margin requirements created forced selling during declines, turning a correction into a crash. The 'automatic' nature of margin calls meant technical factors drove markets independent of underlying economic value."
+            },
+            {
+                type: "Retail Credit Study",
+                text: "Department stores reported that by mid-1929, 70% of furniture sales and 80% of vacuum cleaner sales were made on credit. Average household installment debt reached $175, equal to one month's income. When unemployment rose modestly in early 1930, repossession rates exceeded 40%.",
+                source: "National Retail Merchants Association, 1930",
+                correct: 2,
+                explanation: "This is Excessive Use of Credit. Modest unemployment triggered massive defaults, revealing that household balance sheets had no margin for error. Over-leveraged consumers' defaults cascaded through retail and banking systems."
+            },
+            {
+                type: "Manufacturing Capacity Report",
+                text: "Steel capacity increased 40% between 1922 and 1929, yet utilization fell from 91% to 71%. Similar patterns appeared in textiles (73% capacity use) and electrical equipment (68%). Despite underutilization, firms continued expanding capacity.",
+                source: "Federal Reserve Industrial Production Index, 1929",
+                correct: 3,
+                explanation: "This is Overproduction of Consumer Goods. Firms kept expanding despite falling utilization, creating a 'capital overhang.' The economy had built too much capacity for sustainable demand, making the downturn severe because excess capacity meant massive layoffs."
+            },
+            {
+                type: "Agricultural Market Analysis",
+                text: "Wheat prices fell from $2.19 per bushel in 1920 to $1.03 in 1929, while per-acre production costs remained at $1.15. Farmers increased acreage by 13% trying to compensate for falling prices, further depressing prices. Total farm income in 1929 was 30% below 1919 levels.",
+                source: "USDA Agricultural Marketing Service, 1929",
+                correct: 4,
+                explanation: "This is the Weak Farm Economy. The self-reinforcing cycle: falling prices led to increased production, which further depressed prices. This 30% income decline for 25% of Americans meant massive reduction in rural purchasing power, affecting national aggregate demand."
+            },
+            {
+                type: "Trade Policy Analysis",
+                text: "The Fordney-McCumber Tariff of 1922 raised average import duties to 38.5%. U.S. banks simultaneously loaned $10 billion to foreign nations, who needed to export to America to earn dollars to repay these loans, creating an impossible situation.",
+                source: "U.S. Tariff Commission, 1929",
+                correct: 5,
+                explanation: "This is High Tariffs. America couldn't simultaneously maintain high tariffs and expect loan repayment. Foreign nations needed to export to earn dollars, but tariffs blocked access. This made the international financial system unsustainable even before Hawley-Smoot."
+            },
+            {
+                type: "International Monetary Report",
+                text: "Britain returned to the gold standard in 1925 at the prewar parity, overvaluing the pound by 10%. France returned in 1928 at an undervalued rate. These misalignments required Britain to maintain high interest rates, while France accumulated gold, draining it from other nations and forcing global deflation.",
+                source: "League of Nations Monetary Committee, 1930",
+                correct: 6,
+                explanation: "This represents Global Economic Problems. The malfunctioning international gold standard due to WWI disruptions and misaligned currencies was the fundamental issue. Countries couldn't adjust exchange rates under gold standard rules, forcing deflation and unemployment instead."
+            },
+            {
+                type: "Corporate Finance Study",
+                text: "Corporate dividend payments increased 108% between 1922 and 1929, while worker wages rose only 23%. Retained earnings fell from 32% of profits to 19% as firms prioritized shareholder returns. Corporations distributed $6.2 billion in dividends while total wage payments reached only $11.1 billion.",
+                source: "National Industrial Conference Board, 1929",
+                correct: 0,
+                explanation: "This is Income Inequality. Corporate profits flowed to shareholders rather than workers. This matters because dividend recipients had high savings rates, while workers had high marginal propensity to consume. Too much income flowed to those unlikely to spend it."
+            },
+            {
+                type: "Banking System Analysis",
+                text: "By October 1929, broker loans reached $8.5 billion, exceeding the entire money supply of $7.2 billion. Call money rates hit 20% in March 1929. Banks diverted lending from productive investment to speculation because call loans offered higher returns. Manufacturing investment loans declined 23% between 1927 and 1929.",
+                source: "Comptroller of the Currency, 1929",
+                correct: 1,
+                explanation: "This is Stock Market Speculation. The crowding out effect: speculation diverted capital from productive uses. The fact that broker loans exceeded the money supply reveals the pyramid of credit built on speculation, starving the real economy of investment capital."
+            }
+        ];
+
+        let currentCase = 0;
+        let score = 0;
+        let answered = 0;
+
+        const elements = {
+            evidenceType: document.getElementById('evidence-type'),
+            evidenceText: document.getElementById('evidence-text'),
+            evidenceSource: document.getElementById('evidence-source'),
+            causes: document.getElementById('causes'),
+            feedback: document.getElementById('feedback'),
+            nextBtn: document.getElementById('next-btn'),
+            score: document.getElementById('score'),
+            total: document.getElementById('total'),
+            current: document.getElementById('current'),
+            totalCases: document.getElementById('total-cases'),
+            accuracy: document.getElementById('accuracy'),
+            gameContent: document.getElementById('game-content'),
+            finalResults: document.getElementById('final-results'),
+            finalScore: document.getElementById('final-score'),
+            finalPercentage: document.getElementById('final-percentage'),
+            resultMessage: document.getElementById('result-message'),
+            restartBtn: document.getElementById('restart-btn')
+        };
+
+        function loadCase() {
+            const currentEvidence = evidence[currentCase];
+
+            elements.evidenceType.textContent = currentEvidence.type;
+            elements.evidenceText.textContent = `"${currentEvidence.text}"`;
+            elements.evidenceSource.textContent = `— ${currentEvidence.source}`;
+
+            elements.current.textContent = currentCase + 1;
+            elements.totalCases.textContent = evidence.length;
+
+            elements.causes.innerHTML = '';
+            causes.forEach((cause, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'cause-btn';
+                btn.textContent = cause;
+                btn.setAttribute('data-number', index + 1);
+                btn.onclick = () => selectCause(index);
+                elements.causes.appendChild(btn);
+            });
+
+            elements.feedback.classList.remove('show', 'correct', 'incorrect');
+            elements.nextBtn.classList.remove('show');
+        }
+
+        function selectCause(selected) {
+            const currentEvidence = evidence[currentCase];
+            const buttons = elements.causes.querySelectorAll('.cause-btn');
+
+            buttons.forEach(btn => btn.classList.add('disabled'));
+
+            answered++;
+            const isCorrect = selected === currentEvidence.correct;
+
+            if (isCorrect) {
+                score++;
+                buttons[selected].classList.add('correct');
+                elements.feedback.innerHTML = `
+                    <div class="feedback-title">✓ Excellent Analysis!</div>
+                    ${currentEvidence.explanation}
+                `;
+                elements.feedback.classList.add('show', 'correct');
+            } else {
+                buttons[selected].classList.add('incorrect');
+                buttons[currentEvidence.correct].classList.add('correct');
+                elements.feedback.innerHTML = `
+                    <div class="feedback-title">✗ The PRIMARY cause is "${causes[currentEvidence.correct]}"</div>
+                    ${currentEvidence.explanation}
+                `;
+                elements.feedback.classList.add('show', 'incorrect');
+            }
+
+            elements.score.textContent = score;
+            elements.total.textContent = answered;
+            
+            const accuracy = Math.round((score / answered) * 100);
+            elements.accuracy.textContent = accuracy;
+
+            if (currentCase < evidence.length - 1) {
+                elements.nextBtn.classList.add('show');
+            } else {
+                setTimeout(showResults, 2500);
+            }
+        }
+
+        function nextCase() {
+            currentCase++;
+            loadCase();
+        }
+
+        function showResults() {
+            elements.gameContent.style.display = 'none';
+            elements.finalResults.classList.add('show');
+
+            const percentage = Math.round((score / evidence.length) * 100);
+            elements.finalScore.textContent = `${score} / ${evidence.length}`;
+            elements.finalPercentage.textContent = `${percentage}%`;
+
+            let badge = '';
+            let message = '';
+            
+            if (percentage >= 85) {
+                badge = '🏆';
+                message = 'Master Economic Historian! You demonstrate sophisticated analytical skills distinguishing between interconnected causes.';
+            } else if (percentage >= 75) {
+                badge = '⭐';
+                message = 'Expert Analyst! You show strong ability to identify primary causal mechanisms in complex economic evidence.';
+            } else if (percentage >= 65) {
+                badge = '👍';
+                message = 'Strong Detective Work! Review the explanations to refine your understanding of causal relationships.';
+            } else if (percentage >= 50) {
+                badge = '📚';
+                message = 'Developing Skills! Focus on distinguishing PRIMARY causes from contributing factors.';
+            } else {
+                badge = '🔍';
+                message = 'Keep Investigating! This is advanced material. Review the seven causes and how they interconnect, then try again.';
+            }
+
+            document.querySelector('.detective-badge').textContent = badge;
+            elements.resultMessage.textContent = message;
+        }
+
+        function restartGame() {
+            currentCase = 0;
+            score = 0;
+            answered = 0;
+            elements.score.textContent = score;
+            elements.total.textContent = answered;
+            elements.accuracy.textContent = 0;
+            elements.gameContent.style.display = 'block';
+            elements.finalResults.classList.remove('show');
+            loadCase();
+        }
+
+        elements.nextBtn.addEventListener('click', nextCase);
+        elements.restartBtn.addEventListener('click', restartGame);
+
+        loadCase();
+    </script>
+</body>
+</html>
